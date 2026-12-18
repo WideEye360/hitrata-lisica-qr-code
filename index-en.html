@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Hitrata Lisica</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  min-height: 100dvh;
+}
+  body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
+    url("hitrata lisica 2026-12-18 101949.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+      padding: 24px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .view-button {
+      color: white;
+      background: #111827;
+    }
+
+    .share-button {
+      color: #111827;
+      background: white;
+      border: 1px solid #d1d5db;
+    }
+.google-button {
+  color: white;
+  background: #4285F4;
+}
+
+    button:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="buttons">
+
+      <button class="google-button" onclick="rateUs()">
+  ⭐ Rate us on Google
+</button>
+      <button class="share-button" onclick="shareRestaurant()">
+        Share with a friend
+      </button>
+   
+    </div>
+  </div>
+
+  <script>  
+const restaurantUrl =
+      "https://maps.app.goo.gl/pRvvVdockVEA5yE2A";
+
+    function viewRestaurant() {
+      window.open(restaurantUrl, "_blank");
+    }
+
+    async function shareRestaurant() {
+  const shareData = {
+    title: "Check out this restaurant!",
+    text: "I found this restaurant and thought you might like it.",
+    url: restaurantUrl
+  };
+
+  // Mobile/tablet: use native sharing
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+    } catch (error) {
+      // User cancelled sharing — do nothing.
+      console.log("Sharing cancelled");
+    }
+  } 
+  
+  // Desktop: copy link to clipboard
+  else {
+    try {
+      await navigator.clipboard.writeText(restaurantUrl);
+      alert("Restaurant link copied to clipboard!");
+    } catch (error) {
+      alert("Copy this link to share: " + restaurantUrl);
+    }
+  }
+}
+function rateUs() {
+  window.open(
+    "https://search.google.com/local/writereview?placeid=ChIJMTrHFQCFqkAR8QGjTd0Zevw",
+    "_blank"
+  );
+}
+  </script>
+
+</body>
+</html>
